@@ -11,29 +11,53 @@ class AuthService {
     required String password,
   }) async {
     try {
-      final credential = await _auth.createUserWithEmailAndPassword(
-        email: email.trim(),
-        password: password,
-      );
+      // Step 1: Create user
+      final credential = await _auth
+          .createUserWithEmailAndPassword(
+            email: email.trim(),
+            password: password,
+          )
+          .timeout(const Duration(seconds: 15), onTimeout: () {
+        throw FirebaseAuthException(
+          code: 'network-request-failed',
+          message: 'Registration timed out',
+        );
+      });
 
       final user = credential.user!;
       print('DEBUG: User created: ${user.uid}');
 
-      await user.updateDisplayName(firstName.trim());
+      // Step 2: Update display name
+      await user.updateDisplayName(firstName.trim()).timeout(
+        const Duration(seconds: 8),
+        onTimeout: () => print('DEBUG: updateDisplayName timed out (skipped)'),
+      );
 
-      await user.sendEmailVerification();
+      // Step 3: Send verification email
+      await user.sendEmailVerification().timeout(
+        const Duration(seconds: 10),
+        onTimeout: () =>
+            print('DEBUG: sendEmailVerification timed out (skipped)'),
+      );
       print('DEBUG: Verification email sent to ${user.email}');
 
-      await _db.collection('users').doc(user.uid).set({
-        'uid': user.uid,
-        'firstName': firstName.trim(),
-        'email': email.trim(),
-        'displayName': firstName.trim(),
-        'emailVerified': false,
-        'createdAt': FieldValue.serverTimestamp(),
-      });
-      print('DEBUG: Firestore write success');
+      // Step 4: Write to Firestore — with timeout so it never hangs forever
+      try {
+        await _db.collection('users').doc(user.uid).set({
+          'uid': user.uid,
+          'firstName': firstName.trim(),
+          'email': email.trim(),
+          'displayName': firstName.trim(),
+          'emailVerified': false,
+          'createdAt': FieldValue.serverTimestamp(),
+        }).timeout(const Duration(seconds: 8));
+        print('DEBUG: Firestore write success');
+      } catch (e) {
+        // Don't block registration if Firestore write fails/times out
+        print('DEBUG: Firestore write skipped: $e');
+      }
 
+      // Step 5: Sign out so user must verify before logging in
       await _auth.signOut();
 
       return {'success': true};
@@ -46,16 +70,17 @@ class AuthService {
     }
   }
 
-  // ✅ PASTE REPLACES FROM HERE
   static Future<Map<String, dynamic>> login({
     required String email,
     required String password,
   }) async {
     try {
-      final credential = await _auth.signInWithEmailAndPassword(
-        email: email.trim(),
-        password: password,
-      ).timeout(const Duration(seconds: 30), onTimeout: () {
+      final credential = await _auth
+          .signInWithEmailAndPassword(
+            email: email.trim(),
+            password: password,
+          )
+          .timeout(const Duration(seconds: 30), onTimeout: () {
         throw FirebaseAuthException(
           code: 'network-request-failed',
           message: 'Login timed out',
@@ -92,11 +117,11 @@ class AuthService {
         await _db
             .collection('users')
             .doc(refreshedUser.uid)
-            .update({'emailVerified': true})
-            .timeout(const Duration(seconds: 8));
+            .update({'emailVerified': true}).timeout(
+          const Duration(seconds: 8),
+        );
         print('DEBUG: Firestore emailVerified updated');
       } catch (e) {
-        // Don't block login if Firestore update fails
         print('DEBUG: Firestore update skipped: $e');
       }
 
@@ -109,7 +134,6 @@ class AuthService {
       return {'success': false, 'error': 'An unexpected error occurred.'};
     }
   }
-  // ✅ TO HERE
 
   static Future<void> signOut() async {
     await _auth.signOut();

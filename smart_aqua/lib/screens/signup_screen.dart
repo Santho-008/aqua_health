@@ -3,19 +3,16 @@ import '../services/auth_service.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
-
   @override
   State<SignupScreen> createState() => _SignupScreenState();
 }
 
 class _SignupScreenState extends State<SignupScreen> {
   final _formKey = GlobalKey<FormState>();
-
   final firstNameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
-
   bool isPasswordVisible = false;
   bool isLoading = false;
 
@@ -65,7 +62,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                         ],
                       ),
-
                       const SizedBox(height: 15),
 
                       /// GRADIENT HEADER BOX
@@ -93,7 +89,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           ],
                         ),
                       ),
-
                       const SizedBox(height: 25),
 
                       /// FIRST NAME
@@ -111,7 +106,6 @@ class _SignupScreenState extends State<SignupScreen> {
                         validator: (value) =>
                             value == null || value.isEmpty ? "Required" : null,
                       ),
-
                       const SizedBox(height: 15),
 
                       /// EMAIL
@@ -134,7 +128,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           return null;
                         },
                       ),
-
                       const SizedBox(height: 15),
 
                       /// PASSWORD
@@ -172,14 +165,12 @@ class _SignupScreenState extends State<SignupScreen> {
                           if (!RegExp(r'[0-9]').hasMatch(value)) {
                             return "Add number";
                           }
-                          if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]')
-                              .hasMatch(value)) {
+                          if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
                             return "Add special character";
                           }
                           return null;
                         },
                       ),
-
                       const SizedBox(height: 10),
 
                       /// SECURITY BOX
@@ -208,7 +199,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           ],
                         ),
                       ),
-
                       const SizedBox(height: 15),
 
                       /// CONFIRM PASSWORD
@@ -231,7 +221,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           return null;
                         },
                       ),
-
                       const SizedBox(height: 25),
 
                       /// CREATE ACCOUNT BUTTON
@@ -251,71 +240,91 @@ class _SignupScreenState extends State<SignupScreen> {
                                   if (_formKey.currentState!.validate()) {
                                     setState(() => isLoading = true);
 
-                                    final result = await AuthService.register(
-                                      firstName: firstNameController.text.trim(),
-                                      email: emailController.text.trim(),
-                                      password: passwordController.text.trim(),
-                                    );
+                                    try {
+                                      final result = await AuthService.register(
+                                        firstName: firstNameController.text.trim(),
+                                        email: emailController.text.trim(),
+                                        password: passwordController.text.trim(),
+                                      );
 
-                                    if (!context.mounted) return;
-                                    setState(() => isLoading = false);
+                                      if (!context.mounted) return;
 
-                                    if (result['success'] == true) {
-                                      // Show verification email sent dialog
-                                      showDialog(
-                                        context: context,
-                                        barrierDismissible: false,
-                                        builder: (context) => AlertDialog(
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(20),
-                                          ),
-                                          title: const Row(
-                                            children: [
-                                              Icon(Icons.mark_email_unread,
-                                                  color: Color(0xFF0F6B6B)),
-                                              SizedBox(width: 10),
-                                              Text("Check Your Email"),
-                                            ],
-                                          ),
-                                          content: Text(
-                                            "A verification link has been sent to:\n\n${emailController.text.trim()}\n\nClick the link in the email to verify your account, then come back to log in.\n\nDon't forget to check your spam folder.",
-                                          ),
-                                          actions: [
-                                            ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                backgroundColor:
-                                                    const Color(0xFF0F6B6B),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(10),
+                                      if (result['success'] == true) {
+                                        // ✅ Show "Verification mail has been sent" dialog
+                                        showDialog(
+                                          context: context,
+                                          barrierDismissible: false,
+                                          builder: (context) => AlertDialog(
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                            ),
+                                            title: const Row(
+                                              children: [
+                                                Icon(Icons.mark_email_read,
+                                                    color: Color(0xFF0F6B6B)),
+                                                SizedBox(width: 8),
+                                                Text("Email Sent!"),
+                                              ],
+                                            ),
+                                            content: const Text(
+                                              "Verification mail has been sent.\nPlease check your inbox and verify your email.",
+                                            ),
+                                            actions: [
+                                              ElevatedButton(
+                                                style: ElevatedButton.styleFrom(
+                                                  backgroundColor:
+                                                      const Color(0xFF0F6B6B),
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(10),
+                                                  ),
+                                                ),
+                                                onPressed: () {
+                                                  Navigator
+                                                      .pushNamedAndRemoveUntil(
+                                                    context,
+                                                    '/login',
+                                                    (route) => false,
+                                                  );
+                                                },
+                                                child: const Text(
+                                                  "OK",
+                                                  style: TextStyle(
+                                                      color: Colors.white),
                                                 ),
                                               ),
-                                              onPressed: () {
-                                                Navigator
-                                                    .pushNamedAndRemoveUntil(
-                                                  context,
-                                                  '/login',
-                                                  (route) => false,
-                                                );
-                                              },
-                                              child: const Text(
-                                                "Go to Login",
-                                                style: TextStyle(
-                                                    color: Colors.white),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      );
-                                    } else {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                          content: Text(result['error'] ??
-                                              "Registration failed."),
-                                          backgroundColor: Colors.redAccent,
-                                        ),
-                                      );
+                                            ],
+                                          ),
+                                        );
+                                      } else {
+                                        // ❌ Registration failed — show error
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(result['error'] ??
+                                                "Registration failed."),
+                                            backgroundColor: Colors.redAccent,
+                                          ),
+                                        );
+                                      }
+                                    } catch (e) {
+                                      // ❌ Unexpected crash
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                                "Something went wrong: ${e.toString()}"),
+                                            backgroundColor: Colors.redAccent,
+                                          ),
+                                        );
+                                      }
+                                    } finally {
+                                      // ✅ ALWAYS stops loading — no matter what
+                                      if (context.mounted) {
+                                        setState(() => isLoading = false);
+                                      }
                                     }
                                   }
                                 },
@@ -334,7 +343,6 @@ class _SignupScreenState extends State<SignupScreen> {
                                 ),
                         ),
                       ),
-
                       const SizedBox(height: 15),
 
                       Center(

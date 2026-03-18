@@ -114,7 +114,7 @@ class _SendReportScreenState extends State<SendReportScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-                color: Colors.green.withOpacity(0.1), shape: BoxShape.circle),
+                color: Colors.green.withValues(alpha: 0.1), shape: BoxShape.circle),
             child: const Icon(Icons.check_circle_rounded,
                 color: Colors.green, size: 60),
           ),
@@ -222,7 +222,7 @@ class _SendReportScreenState extends State<SendReportScreen> {
               _card(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 // Water Use dropdown
                 DropdownButtonFormField<String>(
-                  value: _waterUse,
+                  initialValue: _waterUse,
                   decoration: _inputDecoration('Water Usage', Icons.opacity_rounded),
                   items: ['Drinking', 'Cooking', 'Bathing', 'All']
                       .map((e) => DropdownMenuItem(value: e, child: Text(e)))
@@ -232,7 +232,7 @@ class _SendReportScreenState extends State<SendReportScreen> {
                 const SizedBox(height: 14),
                 // Water Source
                 DropdownButtonFormField<String>(
-                  value: _waterSource,
+                  initialValue: _waterSource,
                   decoration: _inputDecoration('Water Source', Icons.water_rounded),
                   items: _waterSources
                       .map((e) => DropdownMenuItem(value: e, child: Text(e)))
@@ -318,7 +318,7 @@ class _SendReportScreenState extends State<SendReportScreen> {
                     spacing: 6, runSpacing: 6,
                     children: _selectedSymptoms.map((s) => Chip(
                       label: Text(s),
-                      backgroundColor: Colors.teal.withOpacity(0.1),
+                      backgroundColor: Colors.teal.withValues(alpha: 0.1),
                       labelStyle: const TextStyle(color: Colors.teal, fontWeight: FontWeight.w500),
                       deleteIcon: const Icon(Icons.close, size: 16),
                       deleteIconColor: Colors.red,
@@ -368,7 +368,7 @@ class _SendReportScreenState extends State<SendReportScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 3))],
+          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 8, offset: const Offset(0, 3))],
         ),
         child: child,
       );

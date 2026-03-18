@@ -129,7 +129,7 @@ class _HomeTabState extends State<_HomeTab> {
                   borderRadius: BorderRadius.circular(18),
                   boxShadow: [
                     BoxShadow(
-                        color: Colors.teal.withOpacity(0.35),
+                        color: Colors.teal.withValues(alpha: 0.35),
                         blurRadius: 14,
                         offset: const Offset(0, 6)),
                   ],
@@ -185,7 +185,7 @@ class _HomeTabState extends State<_HomeTab> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                          color: Colors.teal.withOpacity(0.3),
+                          color: Colors.teal.withValues(alpha: 0.3),
                           blurRadius: 10,
                           offset: const Offset(0, 4)),
                     ],
@@ -266,7 +266,7 @@ class _HomeTabState extends State<_HomeTab> {
                       borderRadius: BorderRadius.circular(14),
                       boxShadow: [
                         BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: Colors.black.withValues(alpha: 0.05),
                             blurRadius: 6,
                             offset: const Offset(0, 2))
                       ],
@@ -283,7 +283,7 @@ class _HomeTabState extends State<_HomeTab> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                                color: sc.withOpacity(0.1),
+                                color: sc.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(color: sc)),
                             child: Row(children: [
@@ -319,7 +319,7 @@ class _HomeTabState extends State<_HomeTab> {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 8, vertical: 3),
                                       decoration: BoxDecoration(
-                                          color: Colors.teal.withOpacity(0.08),
+                                          color: Colors.teal.withValues(alpha: 0.08),
                                           borderRadius: BorderRadius.circular(10)),
                                       child: Text(s,
                                           style: const TextStyle(
@@ -395,7 +395,7 @@ class _ProfileTabState extends State<_ProfileTab> {
                 const SizedBox(height: 10),
                 CircleAvatar(
                   radius: 50,
-                  backgroundColor: Colors.teal.withOpacity(0.1),
+                  backgroundColor: Colors.teal.withValues(alpha: 0.1),
                   child: const Icon(Icons.person, size: 55, color: Colors.teal),
                 ),
                 const SizedBox(height: 12),
@@ -418,7 +418,7 @@ class _ProfileTabState extends State<_ProfileTab> {
                     decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
-                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8)]),
+                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 8)]),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       const Text('Reported Symptoms',
                           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
@@ -429,7 +429,7 @@ class _ProfileTabState extends State<_ProfileTab> {
                             .map((s) => Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                   decoration: BoxDecoration(
-                                      color: Colors.teal.withOpacity(0.1),
+                                      color: Colors.teal.withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(color: Colors.teal)),
                                   child: Text(s, style: const TextStyle(color: Colors.teal, fontSize: 13)),
@@ -469,7 +469,7 @@ class _ProfileTabState extends State<_ProfileTab> {
         decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(14),
-            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8)]),
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 8)]),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Personal Details',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
@@ -578,8 +578,8 @@ class _AlertsTabState extends State<_AlertsTab> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: color.withOpacity(0.3)),
-                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 6)],
+                        border: Border.all(color: color.withValues(alpha: 0.3)),
+                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 6)],
                       ),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Icon(icon, color: color, size: 30),
@@ -819,7 +819,7 @@ class _WaterQualityTabState extends State<_WaterQualityTab> {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: Colors.red.withOpacity(0.08),
+                            color: Colors.red.withValues(alpha: 0.08),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: Colors.red.withOpacity(0.4)),
                           ),
@@ -962,7 +962,7 @@ class _WaterQualityTabState extends State<_WaterQualityTab> {
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: color.withOpacity(0.25)),
                               boxShadow: [
-                                BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 2))
+                                BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 8, offset: const Offset(0, 2))
                               ],
                             ),
                             child: Column(children: [
