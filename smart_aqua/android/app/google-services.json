@@ -1,4 +1,3 @@
-
 {
   "project_info": {
     "project_number": "538025531981",
@@ -13,15 +12,33 @@
           "package_name": "com.example.Smart_Aqua"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "538025531981-cfj1llql0ije8f56r36dse3or9pab4q7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyA7WBlTJS_xUraNYCNqucOJ60l2idnRZmw"
+          "current_key": "AIzaSyC7J3eRKH-pmxGrRDZOL0jjvRW2Y9Npqhc"
+          
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "538025531981-cfj1llql0ije8f56r36dse3or9pab4q7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "538025531981-6a9l81663p3ikrgnt0poq6tlm9jbf0gb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartAqua"
+              }
+            }
+          ]
         }
       }
     }

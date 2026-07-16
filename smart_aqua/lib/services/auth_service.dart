@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 class AuthService {
   static final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -25,21 +26,24 @@ class AuthService {
       });
 
       final user = credential.user!;
-      print('DEBUG: User created: ${user.uid}');
+      if (kDebugMode) debugPrint('Auth: User created — ${user.uid}');
 
       // Step 2: Update display name
       await user.updateDisplayName(firstName.trim()).timeout(
         const Duration(seconds: 8),
-        onTimeout: () => print('DEBUG: updateDisplayName timed out (skipped)'),
+        onTimeout: () {
+          if (kDebugMode) debugPrint('Auth: updateDisplayName timed out (skipped)');
+        },
       );
 
       // Step 3: Send verification email
       await user.sendEmailVerification().timeout(
         const Duration(seconds: 10),
-        onTimeout: () =>
-            print('DEBUG: sendEmailVerification timed out (skipped)'),
+        onTimeout: () {
+          if (kDebugMode) debugPrint('Auth: sendEmailVerification timed out (skipped)');
+        },
       );
-      print('DEBUG: Verification email sent to ${user.email}');
+      if (kDebugMode) debugPrint('Auth: Verification email sent.');
 
       // Step 4: Write to Firestore — with timeout so it never hangs forever
       try {
@@ -51,10 +55,10 @@ class AuthService {
           'emailVerified': false,
           'createdAt': FieldValue.serverTimestamp(),
         }).timeout(const Duration(seconds: 8));
-        print('DEBUG: Firestore write success');
+        if (kDebugMode) debugPrint('Auth: Firestore write success');
       } catch (e) {
         // Don't block registration if Firestore write fails/times out
-        print('DEBUG: Firestore write skipped: $e');
+        if (kDebugMode) debugPrint('Auth: Firestore write skipped: $e');
       }
 
       // Step 5: Sign out so user must verify before logging in
@@ -62,10 +66,10 @@ class AuthService {
 
       return {'success': true};
     } on FirebaseAuthException catch (e) {
-      print('DEBUG: Register error [${e.code}]: ${e.message}');
+      if (kDebugMode) debugPrint('Auth: Register error [${e.code}]');
       return {'success': false, 'error': getErrorMessage(e.code)};
     } catch (e) {
-      print('DEBUG: Unexpected error: $e');
+      if (kDebugMode) debugPrint('Auth: Unexpected register error');
       return {'success': false, 'error': 'An unexpected error occurred.'};
     }
   }
@@ -91,18 +95,18 @@ class AuthService {
 
       // Reload to get latest emailVerified status
       await user.reload().timeout(const Duration(seconds: 10), onTimeout: () {
-        print('DEBUG: user.reload() timed out');
+        if (kDebugMode) debugPrint('Auth: user.reload() timed out');
       });
 
       final refreshedUser = _auth.currentUser!;
-      print('DEBUG: emailVerified = ${refreshedUser.emailVerified}');
+      if (kDebugMode) debugPrint('Auth: emailVerified = ${refreshedUser.emailVerified}');
 
       if (!refreshedUser.emailVerified) {
         try {
           await refreshedUser.sendEmailVerification();
-          print('DEBUG: Resent verification email');
+          if (kDebugMode) debugPrint('Auth: Resent verification email');
         } catch (e) {
-          print('DEBUG: Could not resend verification: $e');
+          if (kDebugMode) debugPrint('Auth: Could not resend verification: $e');
         }
         await _auth.signOut();
         return {
@@ -120,17 +124,17 @@ class AuthService {
             .update({'emailVerified': true}).timeout(
           const Duration(seconds: 8),
         );
-        print('DEBUG: Firestore emailVerified updated');
+        if (kDebugMode) debugPrint('Auth: Firestore emailVerified updated');
       } catch (e) {
-        print('DEBUG: Firestore update skipped: $e');
+        if (kDebugMode) debugPrint('Auth: Firestore update skipped: $e');
       }
 
       return {'success': true};
     } on FirebaseAuthException catch (e) {
-      print('DEBUG: Login error [${e.code}]: ${e.message}');
+      if (kDebugMode) debugPrint('Auth: Login error [${e.code}]');
       return {'success': false, 'error': getErrorMessage(e.code)};
     } catch (e) {
-      print('DEBUG: Unexpected login error: $e');
+      if (kDebugMode) debugPrint('Auth: Unexpected login error');
       return {'success': false, 'error': 'An unexpected error occurred.'};
     }
   }

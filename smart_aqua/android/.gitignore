@@ -12,3 +12,9 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Firebase — contains API keys, must never be committed
+android/app/google-services.json
+android/app/google-services*.json
+.env
+**/.env

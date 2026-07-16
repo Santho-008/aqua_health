@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'firebase_options.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'screens/login_screen.dart';
@@ -9,14 +10,29 @@ import 'screens/send_report_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Load environment variables from root .env file (never commit this file)
+  await dotenv.load(fileName: '.env');
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  final supabaseUrl = dotenv.env['SUPABASE_URL'];
+  final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY'];
+
+  if (supabaseUrl == null || supabaseAnonKey == null) {
+    throw Exception(
+      'Missing SUPABASE_URL or SUPABASE_ANON_KEY in .env file. '
+      'Copy .env.example to .env and fill in your credentials.',
+    );
+  }
+
   await Supabase.initialize(
-    url: 'https://vcgbctfbunmalvauscdt.supabase.co',
-    anonKey:
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZjZ2JjdGZidW5tYWx2YXVzY2R0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1NjY3OTEsImV4cCI6MjA4NzE0Mjc5MX0.A4unk1gnrYlMz_y1LlnnH-zno6msuaPq_hPSlku4Z5Q',
+    url: supabaseUrl,
+    anonKey: supabaseAnonKey,
   );
+
   runApp(const MyApp());
 }
 
