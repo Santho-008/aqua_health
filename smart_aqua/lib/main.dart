@@ -11,29 +11,48 @@ import 'screens/send_report_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Load environment variables from root .env file (never commit this file)
-  await dotenv.load(fileName: '.env');
+  try {
+    // Load environment variables from root .env file (never commit this file)
+    await dotenv.load(fileName: '.env');
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
-  final supabaseUrl = dotenv.env['SUPABASE_URL'];
-  final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY'];
-
-  if (supabaseUrl == null || supabaseAnonKey == null) {
-    throw Exception(
-      'Missing SUPABASE_URL or SUPABASE_ANON_KEY in .env file. '
-      'Copy .env.example to .env and fill in your credentials.',
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
     );
+
+    final supabaseUrl = dotenv.env['SUPABASE_URL'];
+    final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY'];
+
+    if (supabaseUrl == null || supabaseAnonKey == null) {
+      throw Exception(
+        'Missing SUPABASE_URL or SUPABASE_ANON_KEY in .env file. '
+        'Copy .env.example to .env and fill in your credentials.',
+      );
+    }
+
+    await Supabase.initialize(
+      url: supabaseUrl,
+      anonKey: supabaseAnonKey,
+    );
+
+    runApp(const MyApp());
+  } catch (e, stack) {
+    debugPrint('Initialization error: $e');
+    debugPrint('$stack');
+    runApp(MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              'App failed to start:\n$e',
+              style: const TextStyle(color: Colors.red, fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    ));
   }
-
-  await Supabase.initialize(
-    url: supabaseUrl,
-    anonKey: supabaseAnonKey,
-  );
-
-  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {

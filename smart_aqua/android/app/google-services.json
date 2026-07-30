@@ -1,37 +1,75 @@
 {
   "project_info": {
-    "project_number": "538025531981",
-    "project_id": "smart-aqua-abc9d",
-    "storage_bucket": "smart-aqua-abc9d.firebasestorage.app"
+    "project_number": "962917443610",
+    "firebase_url": "https://smart-aqua-49563-default-rtdb.firebaseio.com",
+    "project_id": "smart-aqua-49563",
+    "storage_bucket": "smart-aqua-49563.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:538025531981:android:42958fa644cd4ff4205a04",
+        "mobilesdk_app_id": "1:962917443610:android:b59c1856ed019346a689a3",
         "android_client_info": {
           "package_name": "com.example.Smart_Aqua"
         }
       },
       "oauth_client": [
         {
-          "client_id": "538025531981-cfj1llql0ije8f56r36dse3or9pab4q7.apps.googleusercontent.com",
+          "client_id": "962917443610-vckg76sn11e2hr390hdn2f8j0rhudstd.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyC7J3eRKH-pmxGrRDZOL0jjvRW2Y9Npqhc"
+          "current_key": "AIzaSyCGgnxK-F4DKg-HAfqg-BM1FyUAGx9UBp0"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "538025531981-cfj1llql0ije8f56r36dse3or9pab4q7.apps.googleusercontent.com",
+              "client_id": "962917443610-vckg76sn11e2hr390hdn2f8j0rhudstd.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "538025531981-6a9l81663p3ikrgnt0poq6tlm9jbf0gb.apps.googleusercontent.com",
+              "client_id": "962917443610-hpcehr01539h9bcegi1ojnb7lfncd65k.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartAqua"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:962917443610:android:d3644bab1296f7e1a689a3",
+        "android_client_info": {
+          "package_name": "com.example.smart_aqua"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "962917443610-vckg76sn11e2hr390hdn2f8j0rhudstd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7J3eRKH-pmxGrRDZOL0jjvRW2Y9Npqhc"
+          
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "962917443610-vckg76sn11e2hr390hdn2f8j0rhudstd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "962917443610-hpcehr01539h9bcegi1ojnb7lfncd65k.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
                 "bundle_id": "com.example.smartAqua"
